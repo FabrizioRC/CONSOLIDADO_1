@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Promociones - Hospital Dr. Sano</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Estilos propios -->
+  <link href="css/promociones.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Hospital Dr. Sano</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="medicos.html">Médicos</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="promociones.html">Promociones</a></li>
+          <li class="nav-item"><a class="nav-link" href="reservas.html">Reservas</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <header class="py-5 promociones-hero">
+    <div class="container text-center">
+      <h1 class="display-6 fw-bold">Promociones y descuentos</h1>
+      <p class="lead text-muted">Aprovecha nuestras ofertas por tiempo limitado en servicios seleccionados.</p>
+    </div>
+  </header>
+
+  <!-- Carrusel de promociones destacadas -->
+  <section class="py-4">
+    <div class="container">
+      <div id="promoCarousel" class="carousel slide" data-bs-ride="carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="promo-banner rounded p-4 d-flex flex-column flex-md-row align-items-center gap-4">
+              <div class="promo-info">
+                <h3 class="h5 fw-bold mb-1">Descuento 20% en Laboratorio</h3>
+                <p class="mb-2 text-muted">Análisis clínicos con tecnología de última generación. Código: <strong>LAB20</strong></p>
+                <div>
+                  <button class="btn btn-light btn-sm me-2 copy-code" data-code="LAB20">Copiar código</button>
+                  <a class="btn btn-primary btn-sm apply-code" data-service="Laboratorio Clínica" data-code="LAB20" href="#">Reservar con descuento</a>
+                </div>
+              </div>
+              <div class="promo-visual text-center">
+                <div class="placeholder-img">Laboratorio</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="promo-banner rounded p-4 d-flex flex-column flex-md-row align-items-center gap-4">
+              <div class="promo-info">
+                <h3 class="h5 fw-bold mb-1">Teleconsulta 2x1</h3>
+                <p class="mb-2 text-muted">Lleva a un acompañante sin costo adicional. Código: <strong>TEL2X1</strong></p>
+                <div>
+                  <button class="btn btn-light btn-sm me-2 copy-code" data-code="TEL2X1">Copiar código</button>
+                  <a class="btn btn-primary btn-sm apply-code" data-service="Telemedicina" data-code="TEL2X1" href="#">Reservar con descuento</a>
+                </div>
+              </div>
+              <div class="promo-visual text-center">
+                <div class="placeholder-img">Telemedicina</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="carousel-item">
+            <div class="promo-banner rounded p-4 d-flex flex-column flex-md-row align-items-center gap-4">
+              <div class="promo-info">
+                <h3 class="h5 fw-bold mb-1">Chequeo Preventivo - 30% OFF</h3>
+                <p class="mb-2 text-muted">Paquete de prevención integral. Código: <strong>CHECK30</strong></p>
+                <div>
+                  <button class="btn btn-light btn-sm me-2 copy-code" data-code="CHECK30">Copiar código</button>
+                  <a class="btn btn-primary btn-sm apply-code" data-service="Consulta General" data-code="CHECK30" href="#">Reservar con descuento</a>
+                </div>
+              </div>
+              <div class="promo-visual text-center">
+                <div class="placeholder-img">Chequeo</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#promoCarousel" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid de promociones -->
+  <section class="py-5 bg-white">
+    <div class="container">
+      <div class="text-center mb-4">
+        <h2 class="h5 fw-bold">Promociones disponibles</h2>
+        <p class="text-muted mb-0">Selecciona una promoción para ver detalles y aplicar el código al reservar.</p>
+      </div>
+
+      <div class="row g-4" id="promosGrid">
+        <!-- Promo card -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="card promo-card h-100 p-3">
+            <div class="d-flex align-items-start gap-3">
+              <div class="badge-discount">-20%</div>
+              <div class="flex-grow-1">
+                <h5 class="mb-1">Laboratorio Clínico</h5>
+                <p class="small text-muted mb-2">Análisis con entrega rápida. Código: <strong>LAB20</strong></p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="small text-secondary">Válido hasta: <strong>30/06/2026</strong></div>
+                  <div>
+                    <button class="btn btn-outline-secondary btn-sm copy-code" data-code="LAB20">Copiar</button>
+                    <a class="btn btn-primary btn-sm apply-code" data-service="Laboratorio Clínica" data-code="LAB20" href="#">Aplicar</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promo card -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="card promo-card h-100 p-3">
+            <div class="d-flex align-items-start gap-3">
+              <div class="badge-discount">2x1</div>
+              <div class="flex-grow-1">
+                <h5 class="mb-1">Telemedicina</h5>
+                <p class="small text-muted mb-2">Lleva a un acompañante sin costo. Código: <strong>TEL2X1</strong></p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="small text-secondary">Válido hasta: <strong>31/05/2026</strong></div>
+                  <div>
+                    <button class="btn btn-outline-secondary btn-sm copy-code" data-code="TEL2X1">Copiar</button>
+                    <a class="btn btn-primary btn-sm apply-code" data-service="Telemedicina" data-code="TEL2X1" href="#">Aplicar</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promo card -->
+        <div class="col-sm-6 col-lg-4">
+          <div class="card promo-card h-100 p-3">
+            <div class="d-flex align-items-start gap-3">
+              <div class="badge-discount">-30%</div>
+              <div class="flex-grow-1">
+                <h5 class="mb-1">Chequeo Preventivo</h5>
+                <p class="small text-muted mb-2">Paquete integral de prevención. Código: <strong>CHECK30</strong></p>
+                <div class="d-flex justify-content-between align-items-center">
+                  <div class="small text-secondary">Válido hasta: <strong>31/07/2026</strong></div>
+                  <div>
+                    <button class="btn btn-outline-secondary btn-sm copy-code" data-code="CHECK30">Copiar</button>
+                    <a class="btn btn-primary btn-sm apply-code" data-service="Consulta General" data-code="CHECK30" href="#">Aplicar</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Añade más tarjetas según necesites -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal info promoción -->
+  <div class="modal fade" id="promoModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="promoModalTitle"></h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p id="promoModalDesc" class="text-muted mb-3"></p>
+          <div class="small text-secondary mb-2"><strong>Código:</strong> <span id="promoModalCode">—</span></div>
+          <div class="small text-secondary mb-2"><strong>Válido hasta:</strong> <span id="promoModalValid">—</span></div>
+          <div id="promoModalExtra" class="small text-muted"></div>
+        </div>
+        <div class="modal-footer">
+          <a id="promoModalApply" class="btn btn-primary" href="#">Reservar con promoción</a>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer bg-dark text-white py-5">
+    <div class="container">
+      <div class="row gy-4 align-items-center">
+        <!-- Izquierda: logo y descripción -->
+        <div class="col-md-4 d-flex align-items-start gap-3">
+          <div class="footer-logo flex-shrink-0">
+            <!-- Icono simple SVG edificio/clinica -->
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="me-2">
+              <rect x="3" y="4" width="18" height="16" rx="2" stroke="#fff" stroke-width="1.2"></rect>
+              <path d="M7 8h2M7 12h2M7 16h2M11 8h2M11 12h2M11 16h2" stroke="#fff" stroke-width="1.2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="h6 mb-1 fw-bold">Dr. Sano</div>
+            <div class="small text-muted">Cuidando de ti y tu familia con la mejor tecnología y calidad humana.</div>
+          </div>
+        </div>
+  
+        <!-- Centro: contacto -->
+        <div class="col-md-4">
+          <div class="d-flex flex-column align-items-start align-items-md-center">
+            <div class="mb-2 fw-bold">Contacto</div>
+            <div class="d-flex gap-3">
+              <div class="d-flex align-items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 5h18" stroke="#fff" stroke-width="1.2" stroke-linecap="round"></path>
+                  <path d="M7 9h10v8H7z" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <div class="small text-white">+51 64 123 456</div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 10c0 6-9 11-9 11S3 16 3 10a9 9 0 1 1 18 0z" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="12" cy="10" r="2" stroke="#fff" stroke-width="1.2"></circle>
+                </svg>
+                <div class="small text-white">Calle Salud 123, El Tambo, Junín</div>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Derecha: redes sociales -->
+        <div class="col-md-4 d-flex justify-content-md-end">
+          <div class="socials d-flex gap-3 align-items-center">
+            <a class="social-link text-white" href="#" aria-label="Facebook" title="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M18 2h-3a4 4 0 0 0-4 4v3H8v4h3v8h4v-8h3l1-4h-4V6a1 1 0 0 1 1-1h3V2z" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+            <a class="social-link text-white" href="#" aria-label="Instagram" title="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.2"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="#fff" stroke-width="1.2"></path>
+                <path d="M17.5 6.5h.01" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+            </a>
+            <a class="social-link text-white" href="#" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="2" stroke="#fff" stroke-width="1.2"></rect>
+                <path d="M6 9v8" stroke="#fff" stroke-width="1.2" stroke-linecap="round"></path>
+                <circle cx="6" cy="6.5" r="1.2" stroke="#fff" stroke-width="1.2"></circle>
+                <path d="M10 13v4M10 9v1" stroke="#fff" stroke-width="1.2" stroke-linecap="round"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      <hr class="mt-4 border-secondary">
+  
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted">
+        <div>© <span id="currentYear"></span> Hospital Dr. Sano. Todos los derechos reservados.</div>
+        <div class="mt-2 mt-md-0">Política de privacidad · Términos y condiciones</div>
+      </div>
+    </div>
+  </footer>
+  
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script propio -->
+  <script src="js/promociones.js"></script>
+</body>
+</html>
