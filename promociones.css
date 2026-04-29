@@ -1,0 +1,65 @@
+/* promociones.css - estilos para la página Promociones */
+
+body {
+    background: #f7f9fc;
+    color: #212529;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  
+  /* Hero */
+  .promociones-hero {
+    background: linear-gradient(180deg, #ffffff 0%, #fff8f0 100%);
+    border-bottom: 1px solid rgba(13,110,253,0.04);
+  }
+  
+  /* Promo banner (carrusel) */
+  .promo-banner {
+    background: linear-gradient(90deg, #ffffff, #f8fbff);
+    border: 1px solid rgba(13,110,253,0.04);
+    align-items: center;
+  }
+  .promo-info h3 { color: #0b5ed7; }
+  .placeholder-img {
+    width: 160px;
+    height: 90px;
+    background: linear-gradient(90deg,#e9eefc,#ffffff);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #6c757d;
+    font-weight: 600;
+    border-radius: 8px;
+  }
+  
+  /* Promo cards */
+  .promo-card {
+    border-radius: 12px;
+    transition: transform .14s ease, box-shadow .14s ease;
+  }
+  .promo-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(16,24,40,0.06);
+  }
+  .badge-discount {
+    background: linear-gradient(180deg,#ffefef,#ffdede);
+    color: #c92a2a;
+    font-weight: 700;
+    padding: 10px 12px;
+    border-radius: 10px;
+    min-width: 56px;
+    text-align: center;
+  }
+  
+  /* Buttons */
+  .copy-code { min-width: 84px; }
+  .apply-code { min-width: 140px; }
+  
+  /* Modal */
+  #promoModal .modal-body { font-size: 0.95rem; }
+  
+  /* Responsive */
+  @media (max-width: 575px) {
+    .promo-banner { flex-direction: column; text-align: center; }
+    .placeholder-img { width: 120px; height: 72px; }
+  }
+  

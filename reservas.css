@@ -1,0 +1,44 @@
+/* reservas.css - estilos para la página de reservas */
+
+body {
+    background: #f7f9fc;
+    color: #212529;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  
+  /* Hero */
+  .reservas-hero {
+    background: linear-gradient(180deg, #ffffff 0%, #eef9f6 100%);
+    border-bottom: 1px solid rgba(13,110,253,0.04);
+  }
+  
+  /* Form card */
+  form.card {
+    border-radius: 12px;
+  }
+  
+  /* Inputs */
+  .form-control:focus {
+    box-shadow: 0 0 0 0.15rem rgba(13,110,253,0.08);
+  }
+  
+  /* Local reservations box */
+  #localReservations {
+    max-height: 160px;
+    overflow: auto;
+  }
+  
+  /* Modal */
+  #confirmModal .modal-body { font-size: 0.95rem; }
+  #confirmModal .modal-body ul li { margin-bottom: 6px; }
+  
+  /* Responsive */
+  @media (max-width: 575px) {
+    .reservas-hero { padding: 2rem 1rem; }
+    form.card { padding: 16px; }
+  }
+  
+  /* Visuales para promo y precios */
+#promoBanner .fw-bold { color: #0d6efd; }
+#priceLabel { font-size: 1.05rem; }
+#discountLabel { font-size: 1.05rem; }
