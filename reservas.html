@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reservas - Hospital Dr. Sano</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Estilos propios -->
+  <link href="css/reservas.css" rel="stylesheet">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">Hospital Dr. Sano</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="medicos.html">Médicos</a></li>
+          <li class="nav-item"><a class="nav-link" href="promociones.html">Promociones</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="reservas.html">Reservas</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Encabezado -->
+  <header class="py-5 reservas-hero">
+    <div class="container">
+      <h1 class="display-6 fw-bold">Reservar cita</h1>
+      <p class="lead text-muted">Completa el formulario para agendar tu atención. Recibirás una confirmación en pantalla.</p>
+    </div>
+  </header>
+
+  <!-- Formulario de reservas -->
+  <main class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <form id="reservationForm" class="needs-validation card p-4 shadow-sm" novalidate>
+            <h2 class="h5 mb-3">Datos del paciente</h2>
+
+            <!-- Banner de promoción (se muestra si hay promo) -->
+            <div id="promoBanner" class="alert alert-info d-none mb-3" role="alert">
+              <strong id="promoBannerText">Promoción aplicada:</strong>
+              <span id="promoBannerCode" class="fw-bold ms-2"></span>
+              <div id="promoBannerNote" class="small text-muted"></div>
+            </div>
+
+            <!-- Precio estimado -->
+            <div class="mb-3 d-flex justify-content-between align-items-center">
+              <div>
+                <small class="text-muted">Precio estimado</small>
+                <div id="priceLabel" class="fw-bold">—</div>
+              </div>
+              <div class="text-end">
+                <small class="text-muted">Descuento</small>
+                <div id="discountLabel" class="fw-bold text-success">—</div>
+              </div>
+            </div>
+
+            <!-- Campo oculto para guardar el código aplicado -->
+            <input type="hidden" id="inputPromo" name="promo" value="">
+
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="inputName" class="form-label"><strong>Nombre completo</strong></label>
+                <input type="text" class="form-control" id="inputName" name="name" required>
+                <div class="invalid-feedback">Ingresa tu nombre completo.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="inputPhone" class="form-label"><strong>Teléfono</strong></label>
+                <input type="tel" class="form-control" id="inputPhone" name="phone" pattern="^[0-9+\-\s()]{6,20}$" required>
+                <div class="invalid-feedback">Ingresa un teléfono válido.</div>
+              </div>
+
+              <div class="col-md-12">
+                <label for="inputEmail" class="form-label"><strong>Correo electrónico</strong></label>
+                <input type="email" class="form-control" id="inputEmail" name="email" required>
+                <div class="invalid-feedback">Ingresa un correo válido.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="selectService" class="form-label"><strong>Servicio</strong></label>
+                <select id="selectService" class="form-select" name="service" required>
+                  <option value="">Selecciona un servicio</option>
+                  <option>Consulta General</option>
+                  <option>Telemedicina</option>
+                  <option>Neumología</option>
+                  <option>Laboratorio Clínica</option>
+                  <option>Radiología</option>
+                  <option>Urgencias</option>
+                </select>
+                <div class="invalid-feedback">Selecciona un servicio.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="selectDoctor" class="form-label"><strong>Médico (opcional)</strong></label>
+                <select id="selectDoctor" class="form-select" name="doctor">
+                  <option value="">Cualquiera</option>
+                  <option>Dr. Ricardo Flores</option>
+                  <option>Dra. María Paredes</option>
+                  <option>Dr. Luis Navarro</option>
+                </select>
+              </div>
+
+              <div class="col-md-6">
+                <label for="inputDate" class="form-label"><strong>Fecha</strong></label>
+                <input type="date" id="inputDate" class="form-control" name="date" required>
+                <div class="invalid-feedback">Selecciona una fecha válida.</div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="inputTime" class="form-label"><strong>Hora</strong></label>
+                <input type="time" id="inputTime" class="form-control" name="time" required>
+                <div class="invalid-feedback">Selecciona una hora.</div>
+              </div>
+
+              <div class="col-12">
+                <label for="inputNotes" class="form-label"><strong>Observaciones</strong></label>
+                <textarea id="inputNotes" class="form-control" name="notes" rows="3" placeholder="Alergias, motivo de la consulta, etc."></textarea>
+              </div>
+            </div>
+
+            <div class="mt-4 d-flex justify-content-between align-items-center">
+              <small class="text-muted">Al enviar aceptas que los datos se usen para gestionar la reserva.</small>
+              <div>
+                <button type="submit" class="btn btn-primary">Confirmar reserva</button>
+                <a href="index.html" class="btn btn-outline-secondary ms-2">Cancelar</a>
+              </div>
+            </div>
+          </form>
+
+          <!-- Historial local (opcional) -->
+          <div class="card mt-4 p-3 small text-muted">
+            <strong>Reservas guardadas localmente</strong>
+            <div id="localReservations" class="mt-2">No hay reservas guardadas.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal de confirmación -->
+  <div class="modal fade" id="confirmModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Reserva confirmada</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-2">Tu reserva ha sido registrada con los siguientes datos:</p>
+          <ul class="list-unstyled small" id="confirmSummary"></ul>
+
+          <div class="mt-3">
+            <div class="d-flex justify-content-between">
+              <div class="text-muted">Precio original</div>
+              <div id="confirmOriginal" class="fw-bold">—</div>
+            </div>
+            <div class="d-flex justify-content-between">
+              <div class="text-muted">Descuento</div>
+              <div id="confirmDiscount" class="fw-bold text-success">—</div>
+            </div>
+            <div class="d-flex justify-content-between">
+              <div class="text-muted">Total a pagar</div>
+              <div id="confirmTotal" class="fw-bold">—</div>
+            </div>
+          </div>
+
+          <p class="small text-muted mt-3 mb-0">Esto es una confirmación local. Si necesitas un comprobante oficial, contacta al centro.</p>
+        </div>
+        <div class="modal-footer">
+          <button id="downloadDummy" type="button" class="btn btn-primary">Copiar datos</button>
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer bg-dark text-white py-5">
+    <div class="container">
+      <div class="row gy-4 align-items-center">
+        <!-- Izquierda: logo y descripción -->
+        <div class="col-md-4 d-flex align-items-start gap-3">
+          <div class="footer-logo flex-shrink-0">
+            <!-- Icono simple SVG edificio/clinica -->
+            <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true" class="me-2">
+              <rect x="3" y="4" width="18" height="16" rx="2" stroke="#fff" stroke-width="1.2"></rect>
+              <path d="M7 8h2M7 12h2M7 16h2M11 8h2M11 12h2M11 16h2" stroke="#fff" stroke-width="1.2" stroke-linecap="round"></path>
+            </svg>
+          </div>
+          <div>
+            <div class="h6 mb-1 fw-bold">Dr. Sano</div>
+            <div class="small text-muted">Cuidando de ti y tu familia con la mejor tecnología y calidad humana.</div>
+          </div>
+        </div>
+  
+        <!-- Centro: contacto -->
+        <div class="col-md-4">
+          <div class="d-flex flex-column align-items-start align-items-md-center">
+            <div class="mb-2 fw-bold">Contacto</div>
+            <div class="d-flex gap-3">
+              <div class="d-flex align-items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M3 5h18" stroke="#fff" stroke-width="1.2" stroke-linecap="round"></path>
+                  <path d="M7 9h10v8H7z" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                </svg>
+                <div class="small text-white">+51 64 123 456</div>
+              </div>
+              <div class="d-flex align-items-center gap-2">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M21 10c0 6-9 11-9 11S3 16 3 10a9 9 0 1 1 18 0z" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+                  <circle cx="12" cy="10" r="2" stroke="#fff" stroke-width="1.2"></circle>
+                </svg>
+                <div class="small text-white">Calle Salud 123, El Tambo, Junín</div>
+              </div>
+            </div>
+          </div>
+        </div>
+  
+        <!-- Derecha: redes sociales -->
+        <div class="col-md-4 d-flex justify-content-md-end">
+          <div class="socials d-flex gap-3 align-items-center">
+            <a class="social-link text-white" href="#" aria-label="Facebook" title="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M18 2h-3a4 4 0 0 0-4 4v3H8v4h3v8h4v-8h3l1-4h-4V6a1 1 0 0 1 1-1h3V2z" stroke="#fff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+            <a class="social-link text-white" href="#" aria-label="Instagram" title="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="#fff" stroke-width="1.2"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" stroke="#fff" stroke-width="1.2"></path>
+                <path d="M17.5 6.5h.01" stroke="#fff" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+            </a>
+            <a class="social-link text-white" href="#" aria-label="LinkedIn" title="LinkedIn">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="2" stroke="#fff" stroke-width="1.2"></rect>
+                <path d="M6 9v8" stroke="#fff" stroke-width="1.2" stroke-linecap="round"></path>
+                <circle cx="6" cy="6.5" r="1.2" stroke="#fff" stroke-width="1.2"></circle>
+                <path d="M10 13v4M10 9v1" stroke="#fff" stroke-width="1.2" stroke-linecap="round"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+  
+      <hr class="mt-4 border-secondary">
+  
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted">
+        <div>© <span id="currentYear"></span> Hospital Dr. Sano. Todos los derechos reservados.</div>
+        <div class="mt-2 mt-md-0">Política de privacidad · Términos y condiciones</div>
+      </div>
+    </div>
+  </footer>
+  
+
+  <!-- Bootstrap JS bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script propio -->
+  <script src="js/reservas.js"></script>
+</body>
+</html>
