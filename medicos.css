@@ -1,0 +1,50 @@
+/* medicos.css - estilos para la página Médicos */
+
+body {
+    background: #f7f9fc;
+    color: #212529;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  
+  /* Hero */
+  .medicos-hero {
+    background: linear-gradient(180deg, #ffffff 0%, #f0f8ff 100%);
+    border-bottom: 1px solid rgba(13,110,253,0.06);
+  }
+  
+  /* Tarjetas de médico */
+  .doctor-card {
+    border-radius: 12px;
+    transition: transform .16s ease, box-shadow .16s ease;
+  }
+  .doctor-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(16,24,40,0.06);
+  }
+  
+  /* Avatar */
+  .doc-avatar {
+    width: 56px;
+    height: 56px;
+    font-weight: 700;
+    font-size: 0.95rem;
+  }
+  
+  /* Nombre y especialidad */
+  .doc-name { font-size: 1rem; }
+  .doc-specialty { font-size: 0.85rem; }
+  
+  /* Modal */
+  #doctorModal .modal-body { font-size: 0.95rem; }
+  #doctorModal .modal-body strong { color: #0b5ed7; }
+  
+  /* Botones */
+  .btn-link { color: #0d6efd; font-weight: 600; }
+  .btn-link:hover { text-decoration: underline; }
+  
+  /* Responsive */
+  @media (max-width: 575px) {
+    .doc-avatar { width: 48px; height: 48px; font-size: 0.85rem; }
+    .doctor-card { padding: 12px; }
+  }
+  
